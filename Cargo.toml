@@ -1,0 +1,7 @@
+[package]
+name = "block-stats"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bitcoinkernel = "0.2.0"
