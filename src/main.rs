@@ -67,18 +67,18 @@ fn main() {
         block_output_counts.push(block_output_count);
     }
 
-    let mean = |values: &Vec<usize>| -> usize {
-        return values.iter().sum::<usize>() / values.len();
+    let mean = |values: &Vec<usize>| -> f64 {
+        return values.iter().sum::<usize>() as f64 / values.len() as f64;
     };
-    let median = |mut values: Vec<usize>| -> usize {
+    let median = |mut values: Vec<usize>| -> f64 {
         values.sort();
         let mid = values.len() as f64 / 2 as f64;
         if values.len() % 2 == 0 {
-            let low = values[mid.floor() as usize];
-            let high = values[mid.ceil() as usize];
-            return (low+high)/2;
+            let low = values[mid.floor() as usize] as f64;
+            let high = values[mid.ceil() as usize] as f64;
+            return (low+high) / 2 as f64;
         }
-        return values[mid.floor() as usize];
+        return values[mid.floor() as usize] as f64;
     };
 
     let tx_counts_mean = mean(&tx_counts);
