@@ -13,16 +13,17 @@ const CHAIN: ChainType = ChainType::Mainnet;
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    if args.len() < 2 {
-        eprintln!("Usage: {} <path_to_data_dir>", args[0]);
+    if args.len() < 3 {
+        eprintln!("Usage: {} <path_to_data_dir> <start_height>", args[0]);
         process::exit(1);
     }
 
 
     let context = ContextBuilder::new().chain_type(CHAIN).build().unwrap();
     let data_dir = args[1].clone();
+    let start_height = args[2].clone().parse::<i32>().unwrap();
     let blocks_dir = format!("{}/blocks", data_dir);
-    println!("Blocks dir: {}", blocks_dir);
+    println!("Blocks dir: {}, Start Height: {}", blocks_dir, start_height);
 
     let chainman = ChainstateManagerBuilder::new(&context, &data_dir, &blocks_dir)
         .unwrap()
@@ -40,6 +41,9 @@ fn main() {
     let mut block_output_counts: Vec<usize> = vec![];
 
     for block_index in chain.iter() {
+        if block_index.height() < start_height {
+            continue;
+        }
         if block_index.height() % 10 == 0 {
             println!("Scanning block {} / {}", block_index.height(), tip_height);
         }
