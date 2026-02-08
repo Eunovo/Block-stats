@@ -44,7 +44,7 @@ fn main() {
         if block_index.height() < start_height {
             continue;
         }
-        if block_index.height() % 10 == 0 {
+        if (block_index.height() - start_height) % 1000 == 0 {
             println!("Scanning block {} / {}", block_index.height(), tip_height);
         }
 
